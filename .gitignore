@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+vector_db/
+.env
+CODEX_TASK.md

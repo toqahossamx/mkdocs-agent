@@ -1,0 +1,10 @@
+digraph Agent {
+ graph [rankdir=TB, bgcolor="white", pad="0.3", label="MkDocs guide agent | LangGraph control flow", labelloc=t, fontname="Arial", fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#edf3fa", color="#486581", fontname="Arial", fontsize=12, margin="0.2,0.12"];
+ edge [fontname="Arial", fontsize=10, color="#486581"];
+ start [label="START", shape=oval]; end [label="END", shape=oval];
+ agent [label="agent\nQwen + messages + tool definitions", fillcolor="#dbeafe"];
+ tools [label="tools (ToolNode)\nsearch_mkdocs_docs | get_time\noptional: search_mkdocs_images", fillcolor="#dcfce7"];
+ finalize [label="finalize\nTool budget exhausted"];
+ start -> agent; agent -> tools [label="tool calls"]; tools -> agent [label="tool results"]; agent -> end [label="no tool calls"]; agent -> finalize [label="round limit"]; finalize -> end;
+}

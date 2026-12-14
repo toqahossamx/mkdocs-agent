@@ -1,0 +1,1856 @@
+[
+  {
+    "question": "How do I add a page to the navigation?",
+    "answer": "To add a page to the navigation in MkDocs, you need to define it in the `nav` configuration within your `mkdocs.yml` file. Here's how:\n\n1. **Basic Setup**: Add the page name (or path) to the `nav` list. The path must be relative to the `docs_dir` (default is `docs`).\n\n   Example:\n   ```yaml\n   nav:\n     - Home: index.md\n     - About: about.md\n   ```\n\n2. **Sub-sections**: Group related pages under a section title by nesting them under a section header.\n\n   Example:\n   ```yaml\n   nav:\n     - Getting Started:\n       - Introduction: index.md\n       - Setup: setup.md\n     - About:\n       - License: license.md\n       - Release Notes: release-notes.md\n   ```\n\n3. **External Links**: Include external URLs with a title (required for external links).\n\n   Example:\n   ```yaml\n   nav:\n     - Introduction: 'index.md'\n     - 'Issue Tracker': 'https://example.com/'\n   ```\n\n4. **Title Override**: If you want to override the title of a page (instead of using the file name), specify the title before the file path.\n\n   Example:\n   ```yaml\n   nav:\n     - Home: index.md\n   ```\n\n> Note: Pages not listed in `nav` will still be rendered in the site but won't appear in the navigation menu or in \"previous/next\" links.\n\nFor more details, refer to the [MkDocs Configuration > Documentation layout > nav](https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md#nav) section [Source 1].",
+    "trace": [
+      {
+        "type": "human",
+        "content": "How do I add a page to the navigation?"
+      },
+      {
+        "type": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "how to add a page to navigation"
+            },
+            "id": "e91249ef-57c6-437b-bb71-a2c0a7424c56",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "content": "[Source 1] ID: 3bc21e71d461291c64c9\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > File layout > Configure Pages and Navigation\nwriting-your-docs | Writing your docs > File layout > Configure Pages and Navigation\n\nThe [nav](configuration.md#nav) configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu.\n\nIf not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\n[documentation directory](configuration.md#docs_dir).\n\nAn automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section).\n\nYou\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option.\n\nIf that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.\n\nThe above example will result in two navigation items being created at the top\nlevel and with their titles inferred from the contents of the Markdown file or,\nif no title is defined within the file, of the file name.\n\nTo override the title\nin the `nav` setting add a title right before the filename.\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n```\n\nNote that if a title is defined for a page in the navigation, that title will be\nused throughout the site for that page and will override any title defined\nwithin the page itself.\n\nNavigation sub-sections can be created by listing related pages together under a\nsection title.\n\nFor example:\n\n[Source 2] ID: af9760ad8f36ec93a31d\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > File layout > Configure Pages and Navigation\nwriting-your-docs | Writing your docs > File layout > Configure Pages and Navigation\n\nUnder the \"User\nGuide\" section two pages are listed: \"Writing your docs\" and \"Styling your\ndocs.\" Under the \"About\" section two more pages are listed: \"License\" and\n\"Release Notes.\"\n\nNote that a section cannot have a page assigned to it.\n\nSections are only\ncontainers for child pages and sub-sections.\n\nYou may nest sections as deeply as\nyou like.\n\nHowever, be careful that you don't make it too difficult for your\nusers to navigate through the site navigation by over-complicating the nesting.\n\nWhile sections may mirror your directory structure, they do not have to.\n\nAny pages not listed in your navigation configuration will still be rendered and\nincluded with the built site, however, they will not be linked from the global\nnavigation and will not be included in the `previous` and `next` links.\n\nSuch\npages will be \"hidden\" unless linked to directly.\n\n[Source 3] ID: aa556a958bddcb841614\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Documentation layout > nav\nconfiguration | Configuration > Documentation layout > nav\n\nThis setting is used to determine the format and layout of the global navigation\nfor the site.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - 'index.md'\n  - 'about.md'\n```\n\nAll paths in the navigation configuration must be relative to the\n[`docs_dir`](#docs_dir) configuration option.\n\nSee the section on [configuring\npages and navigation] for a more detailed breakdown, including how to create\nsub-sections.\n\n[Source 4] ID: e2001ec9d9924ff8a549\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Documentation layout > not_in_nav\nconfiguration | Configuration > Documentation layout > not_in_nav\n\nNEW: **New in version 1.5.**\n\n> NEW: **New in version 1.6:**\n>\n> If the [`nav`](#nav) config is not specified at all, pages specified in this config will now be excluded from the inferred navigation.\n\nIf you want to include some docs into the site but intentionally exclude them from the nav, normally MkDocs warns about this.\n\nAdding such patterns of files (relative to [`docs_dir`](#docs_dir)) into the `not_in_nav` config will prevent such warnings.\n\nExample:\n\n[Source 5] ID: 56564d34604a08dbded8\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Documentation layout > nav\nconfiguration | Configuration > Documentation layout > nav\n\nNavigation items may also include links to external sites.\n\nWhile titles are\noptional for internal links, they are required for external links.\n\nAn external\nlink may be a full URL or a relative URL.\n\nAny path which is not found in the\nfiles is assumed to be an external link.\n\nSee the section about [Meta-Data] on\nhow MkDocs determines the page title of a document.\n\n```yaml\nnav:\n  - Introduction: 'index.md'\n  - 'about.md'\n  - 'Issue Tracker': 'https://example.com/'\n```\n\nIn the above example, the first two items point to local files while the third\npoints to an external site.",
+        "name": "search_mkdocs_docs",
+        "tool_call_id": "e91249ef-57c6-437b-bb71-a2c0a7424c56",
+        "status": "success"
+      },
+      {
+        "type": "ai",
+        "content": "To add a page to the navigation in MkDocs, you need to define it in the `nav` configuration within your `mkdocs.yml` file. Here's how:\n\n1. **Basic Setup**: Add the page name (or path) to the `nav` list. The path must be relative to the `docs_dir` (default is `docs`).\n\n   Example:\n   ```yaml\n   nav:\n     - Home: index.md\n     - About: about.md\n   ```\n\n2. **Sub-sections**: Group related pages under a section title by nesting them under a section header.\n\n   Example:\n   ```yaml\n   nav:\n     - Getting Started:\n       - Introduction: index.md\n       - Setup: setup.md\n     - About:\n       - License: license.md\n       - Release Notes: release-notes.md\n   ```\n\n3. **External Links**: Include external URLs with a title (required for external links).\n\n   Example:\n   ```yaml\n   nav:\n     - Introduction: 'index.md'\n     - 'Issue Tracker': 'https://example.com/'\n   ```\n\n4. **Title Override**: If you want to override the title of a page (instead of using the file name), specify the title before the file path.\n\n   Example:\n   ```yaml\n   nav:\n     - Home: index.md\n   ```\n\n> Note: Pages not listed in `nav` will still be rendered in the site but won't appear in the navigation menu or in \"previous/next\" links.\n\nFor more details, refer to the [MkDocs Configuration > Documentation layout > nav](https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md#nav) section [Source 1].",
+        "tool_calls": []
+      }
+    ],
+    "retrieval": [
+      {
+        "query": "how to add a page to navigation",
+        "rewritten_query": "how to add a page to navigation in mkdocs",
+        "strategy": "full",
+        "branches": {
+          "semantic_original": [
+            {
+              "id": "3bc21e71d461291c64c9",
+              "cosine_distance": 0.2524304986000061
+            },
+            {
+              "id": "aa556a958bddcb841614",
+              "cosine_distance": 0.29785555601119995
+            },
+            {
+              "id": "af9760ad8f36ec93a31d",
+              "cosine_distance": 0.2993776798248291
+            },
+            {
+              "id": "56564d34604a08dbded8",
+              "cosine_distance": 0.30994486808776855
+            },
+            {
+              "id": "e2001ec9d9924ff8a549",
+              "cosine_distance": 0.3357679843902588
+            },
+            {
+              "id": "8e7d81b56e9adcca0ccf",
+              "cosine_distance": 0.33679986000061035
+            },
+            {
+              "id": "12348bac61d0c3b6f9d4",
+              "cosine_distance": 0.36737900972366333
+            },
+            {
+              "id": "e2d3572d61d8ee4a3c91",
+              "cosine_distance": 0.36998188495635986
+            },
+            {
+              "id": "856c54bed272d731ad17",
+              "cosine_distance": 0.37392663955688477
+            },
+            {
+              "id": "07d85e6fab23bd70c702",
+              "cosine_distance": 0.37452828884124756
+            }
+          ],
+          "bm25_original": [
+            {
+              "id": "aa556a958bddcb841614",
+              "bm25_score": 12.279030645222466
+            },
+            {
+              "id": "3bc21e71d461291c64c9",
+              "bm25_score": 11.258358310929022
+            },
+            {
+              "id": "56564d34604a08dbded8",
+              "bm25_score": 11.244447160623922
+            },
+            {
+              "id": "e2d3572d61d8ee4a3c91",
+              "bm25_score": 9.96337287987213
+            },
+            {
+              "id": "16acf4963c301b64b538",
+              "bm25_score": 9.367891648655428
+            },
+            {
+              "id": "e21f6143a9d10f78a246",
+              "bm25_score": 9.3316277522557
+            },
+            {
+              "id": "07d85e6fab23bd70c702",
+              "bm25_score": 9.280362133140525
+            },
+            {
+              "id": "af9760ad8f36ec93a31d",
+              "bm25_score": 9.15951652440237
+            },
+            {
+              "id": "f3425cd1fa347fb16278",
+              "bm25_score": 8.791092926893317
+            },
+            {
+              "id": "bebc7263bff31929bcb6",
+              "bm25_score": 8.521432054982013
+            }
+          ],
+          "semantic_rewritten": [
+            {
+              "id": "3bc21e71d461291c64c9",
+              "cosine_distance": 0.23399317264556885
+            },
+            {
+              "id": "87d2a0d0712587d33eda",
+              "cosine_distance": 0.2615112066268921
+            },
+            {
+              "id": "4b46ff0653b23c0e9d83",
+              "cosine_distance": 0.264248788356781
+            },
+            {
+              "id": "8e7d81b56e9adcca0ccf",
+              "cosine_distance": 0.26937103271484375
+            },
+            {
+              "id": "feee419ef1139a6797e8",
+              "cosine_distance": 0.28922390937805176
+            },
+            {
+              "id": "fe19b7bacf8f69342255",
+              "cosine_distance": 0.3003057837486267
+            },
+            {
+              "id": "e2d3572d61d8ee4a3c91",
+              "cosine_distance": 0.3046454191207886
+            },
+            {
+              "id": "c5f4faebd5f6723b7ea0",
+              "cosine_distance": 0.30838048458099365
+            },
+            {
+              "id": "9050e956272234178cf1",
+              "cosine_distance": 0.30852019786834717
+            },
+            {
+              "id": "e2001ec9d9924ff8a549",
+              "cosine_distance": 0.309765100479126
+            }
+          ]
+        },
+        "raw_candidates": 30,
+        "unique_candidates": 20,
+        "duplicates_removed": 10,
+        "candidate_ranking": [
+          {
+            "id": "3bc21e71d461291c64c9",
+            "metadata": {
+              "source": "docs/user-guide/writing-your-docs.md",
+              "tokens": 393,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": 1.1769121885299683
+          },
+          {
+            "id": "af9760ad8f36ec93a31d",
+            "metadata": {
+              "tokens": 207,
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation"
+            },
+            "rerank_score": -0.6956210136413574
+          },
+          {
+            "id": "aa556a958bddcb841614",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 115
+            },
+            "rerank_score": -4.153761863708496
+          },
+          {
+            "id": "e2001ec9d9924ff8a549",
+            "metadata": {
+              "heading": "Configuration > Documentation layout > not_in_nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 154,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": -4.170475006103516
+          },
+          {
+            "id": "56564d34604a08dbded8",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 151,
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": -4.33012580871582
+          },
+          {
+            "id": "e2d3572d61d8ee4a3c91",
+            "metadata": {
+              "tokens": 293,
+              "heading": "Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks",
+              "source": "docs/user-guide/customizing-your-theme.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/customizing-your-theme.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -4.594089031219482
+          },
+          {
+            "id": "e21f6143a9d10f78a246",
+            "metadata": {
+              "source": "docs/user-guide/choosing-your-theme.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/choosing-your-theme.md",
+              "heading": "Choosing your Theme > readthedocs",
+              "tokens": 718
+            },
+            "rerank_score": -4.785962104797363
+          },
+          {
+            "id": "87d2a0d0712587d33eda",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/README.md",
+              "heading": "User Guide",
+              "tokens": 207,
+              "source": "docs/user-guide/README.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -6.001314163208008
+          },
+          {
+            "id": "8e7d81b56e9adcca0ccf",
+            "metadata": {
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 315,
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": -6.325621604919434
+          },
+          {
+            "id": "bebc7263bff31929bcb6",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Choosing your Theme > mkdocs",
+              "source": "docs/user-guide/choosing-your-theme.md",
+              "tokens": 967,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/choosing-your-theme.md"
+            },
+            "rerank_score": -6.398557186126709
+          },
+          {
+            "id": "9050e956272234178cf1",
+            "metadata": {
+              "tokens": 365,
+              "source": "docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > Writing with Markdown > Internal links > Linking to pages"
+            },
+            "rerank_score": -7.215370178222656
+          },
+          {
+            "id": "fe19b7bacf8f69342255",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/deploying-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 290,
+              "heading": "Deploying your docs > GitHub Pages > Custom Domains",
+              "source": "docs/user-guide/deploying-your-docs.md"
+            },
+            "rerank_score": -7.670074462890625
+          },
+          {
+            "id": "4b46ff0653b23c0e9d83",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/installation.md",
+              "source": "docs/user-guide/installation.md",
+              "tokens": 325,
+              "heading": "MkDocs Installation > Installing MkDocs",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -7.761425018310547
+          },
+          {
+            "id": "07d85e6fab23bd70c702",
+            "metadata": {
+              "tokens": 98,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "heading": "Configuration > Project information > site_url",
+              "source": "docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -8.759871482849121
+          },
+          {
+            "id": "12348bac61d0c3b6f9d4",
+            "metadata": {
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "tokens": 127,
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -8.815454483032227
+          },
+          {
+            "id": "feee419ef1139a6797e8",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 364,
+              "heading": "Writing your docs > Writing with Markdown > Meta-Data",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -9.31575870513916
+          },
+          {
+            "id": "c5f4faebd5f6723b7ea0",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "tokens": 368,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": -10.222319602966309
+          },
+          {
+            "id": "856c54bed272d731ad17",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Project information > site_url",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 96,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": -10.740202903747559
+          },
+          {
+            "id": "f3425cd1fa347fb16278",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "heading": "Configuration > Build directories > site_dir",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 126,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -10.811792373657227
+          },
+          {
+            "id": "16acf4963c301b64b538",
+            "metadata": {
+              "tokens": 67,
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Live Reloading > strict",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": -11.226974487304688
+          }
+        ],
+        "final_chunks": [
+          {
+            "id": "3bc21e71d461291c64c9",
+            "text": "writing-your-docs | Writing your docs > File layout > Configure Pages and Navigation\n\nThe [nav](configuration.md#nav) configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu.\n\nIf not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\n[documentation directory](configuration.md#docs_dir).\n\nAn automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section).\n\nYou\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option.\n\nIf that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.\n\nThe above example will result in two navigation items being created at the top\nlevel and with their titles inferred from the contents of the Markdown file or,\nif no title is defined within the file, of the file name.\n\nTo override the title\nin the `nav` setting add a title right before the filename.\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n```\n\nNote that if a title is defined for a page in the navigation, that title will be\nused throughout the site for that page and will override any title defined\nwithin the page itself.\n\nNavigation sub-sections can be created by listing related pages together under a\nsection title.\n\nFor example:",
+            "metadata": {
+              "source": "docs/user-guide/writing-your-docs.md",
+              "tokens": 393,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": 1.1769121885299683
+          },
+          {
+            "id": "af9760ad8f36ec93a31d",
+            "text": "writing-your-docs | Writing your docs > File layout > Configure Pages and Navigation\n\nUnder the \"User\nGuide\" section two pages are listed: \"Writing your docs\" and \"Styling your\ndocs.\" Under the \"About\" section two more pages are listed: \"License\" and\n\"Release Notes.\"\n\nNote that a section cannot have a page assigned to it.\n\nSections are only\ncontainers for child pages and sub-sections.\n\nYou may nest sections as deeply as\nyou like.\n\nHowever, be careful that you don't make it too difficult for your\nusers to navigate through the site navigation by over-complicating the nesting.\n\nWhile sections may mirror your directory structure, they do not have to.\n\nAny pages not listed in your navigation configuration will still be rendered and\nincluded with the built site, however, they will not be linked from the global\nnavigation and will not be included in the `previous` and `next` links.\n\nSuch\npages will be \"hidden\" unless linked to directly.",
+            "metadata": {
+              "tokens": 207,
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation"
+            },
+            "rerank_score": -0.6956210136413574
+          },
+          {
+            "id": "aa556a958bddcb841614",
+            "text": "configuration | Configuration > Documentation layout > nav\n\nThis setting is used to determine the format and layout of the global navigation\nfor the site.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - 'index.md'\n  - 'about.md'\n```\n\nAll paths in the navigation configuration must be relative to the\n[`docs_dir`](#docs_dir) configuration option.\n\nSee the section on [configuring\npages and navigation] for a more detailed breakdown, including how to create\nsub-sections.",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 115
+            },
+            "rerank_score": -4.153761863708496
+          },
+          {
+            "id": "e2001ec9d9924ff8a549",
+            "text": "configuration | Configuration > Documentation layout > not_in_nav\n\nNEW: **New in version 1.5.**\n\n> NEW: **New in version 1.6:**\n>\n> If the [`nav`](#nav) config is not specified at all, pages specified in this config will now be excluded from the inferred navigation.\n\nIf you want to include some docs into the site but intentionally exclude them from the nav, normally MkDocs warns about this.\n\nAdding such patterns of files (relative to [`docs_dir`](#docs_dir)) into the `not_in_nav` config will prevent such warnings.\n\nExample:",
+            "metadata": {
+              "heading": "Configuration > Documentation layout > not_in_nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 154,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": -4.170475006103516
+          },
+          {
+            "id": "56564d34604a08dbded8",
+            "text": "configuration | Configuration > Documentation layout > nav\n\nNavigation items may also include links to external sites.\n\nWhile titles are\noptional for internal links, they are required for external links.\n\nAn external\nlink may be a full URL or a relative URL.\n\nAny path which is not found in the\nfiles is assumed to be an external link.\n\nSee the section about [Meta-Data] on\nhow MkDocs determines the page title of a document.\n\n```yaml\nnav:\n  - Introduction: 'index.md'\n  - 'about.md'\n  - 'Issue Tracker': 'https://example.com/'\n```\n\nIn the above example, the first two items point to local files while the third\npoints to an external site.",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 151,
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": -4.33012580871582
+          }
+        ],
+        "warnings": [],
+        "seconds": 14.854
+      }
+    ],
+    "images": [],
+    "seconds": 102.429,
+    "tool_errors": [],
+    "expected_tools": [
+      "search_mkdocs_docs"
+    ],
+    "called_tools": [
+      "search_mkdocs_docs"
+    ],
+    "tool_selection_correct": true,
+    "repeat": 1
+  },
+  {
+    "question": "What's today's date?",
+    "answer": "Today's date is December 14, 2026.",
+    "trace": [
+      {
+        "type": "human",
+        "content": "What's today's date?"
+      },
+      {
+        "type": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "get_time",
+            "args": {
+              "timezone": "Africa/Cairo"
+            },
+            "id": "17e6bd40-0c84-4edc-ad99-8f856cd03d38",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "content": "{\"timezone\": \"Africa/Cairo\", \"iso\": \"2026-12-14T04:12:03.630053+02:00\", \"date\": \"2026-12-14\", \"weekday\": \"Monday\", \"year\": 2026, \"time\": \"04:12:03\"}",
+        "name": "get_time",
+        "tool_call_id": "17e6bd40-0c84-4edc-ad99-8f856cd03d38",
+        "status": "success"
+      },
+      {
+        "type": "ai",
+        "content": "Today's date is December 14, 2026.",
+        "tool_calls": []
+      }
+    ],
+    "retrieval": [],
+    "images": [],
+    "seconds": 7.854,
+    "tool_errors": [],
+    "expected_tools": [
+      "get_time"
+    ],
+    "called_tools": [
+      "get_time"
+    ],
+    "tool_selection_correct": true,
+    "repeat": 1
+  },
+  {
+    "question": "Give me the copyright line for my mkdocs.yml with the current year.",
+    "answer": "The copyright line for your `mkdocs.yml` file should be set using the current year, which is **2026** [Source 1]. \n\nExample:\n```yaml\ncopyright: \"© 2026 Your Project Name\"\n```\n\nThis line will be included in the documentation based on the theme configuration [Source 1].",
+    "trace": [
+      {
+        "type": "human",
+        "content": "Give me the copyright line for my mkdocs.yml with the current year."
+      },
+      {
+        "type": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "get_time",
+            "args": {
+              "timezone": "Africa/Cairo"
+            },
+            "id": "1ab7aab9-a6f1-426a-918b-3614df4f2ff4",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "content": "{\"timezone\": \"Africa/Cairo\", \"iso\": \"2026-12-14T04:12:11.774518+02:00\", \"date\": \"2026-12-14\", \"weekday\": \"Monday\", \"year\": 2026, \"time\": \"04:12:11\"}",
+        "name": "get_time",
+        "tool_call_id": "1ab7aab9-a6f1-426a-918b-3614df4f2ff4",
+        "status": "success"
+      },
+      {
+        "type": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "copyright"
+            },
+            "id": "ade3ff93-91b2-4111-a6d3-a2c8c6da36aa",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "content": "[Source 1] ID: 03ae2ae913b733d757be\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Project information > copyright\nconfiguration | Configuration > Project information > copyright\n\nSet the copyright information to be included in the documentation by the theme.\n\n**default**: `null`\n\n[Source 2] ID: fee8cba1964c133d2f63\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > Writing with Markdown > Internal links > Linking to images and media\nwriting-your-docs | Writing your docs > Writing with Markdown > Internal links > Linking to images and media\n\nAs well as the Markdown source files, you can also include other file types in\nyour documentation, which will be copied across when generating your\ndocumentation site.\n\nThese might include images and other media.\n\nFor example, if your project documentation needed to include a [GitHub Pages\nCNAME file] and a PNG formatted screenshot image then your file layout might\nlook as follows:\n\n```text\nmkdocs.yml\ndocs/\n    CNAME\n    index.md\n    about.md\n    license.md\n    img/\n        screenshot.png\n```\n\nTo include images in your documentation source files, simply use any of the\nregular Markdown image syntaxes:\n\n```Markdown\nCupcake indexer is a snazzy new project for indexing small cakes.\n\n![Screenshot](img/screenshot.png)\n\n*Above: Cupcake indexer in progress*\n```\n\nYour image will now be embedded when you build the documentation, and should\nalso be previewed if you're working on the documentation with a Markdown editor.\n\n[Source 3] ID: b83aa4c1e9d57574cf3b\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/choosing-your-theme.md\nHeading: Choosing your Theme > Third Party Themes\nchoosing-your-theme | Choosing your Theme > Third Party Themes\n\nA list of third party themes can be found at the [community wiki] page and [the ranked catalog][catalog].\n\nIf you have created your own, please add them there.\n\nWARNING: Installing an MkDocs theme means installing a Python package and executing any code that the author has put in there.\n\nSo, exercise the usual caution; there's no attempt at sandboxing.\n\n[Source 4] ID: a5e0eff39a976d3857d7\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > File layout\nwriting-your-docs | Writing your docs > File layout\n\n```text\n/\n/about/\n/license/\n```\n\nYou can also include your Markdown files in nested directories if that better\nsuits your documentation layout.\n\n```text\ndocs/\n    index.md\n    user-guide/getting-started.md\n    user-guide/configuration-options.md\n    license.md\n```\n\nSource files inside nested directories will cause pages to be generated with\nnested URLs, like so:\n\n```text\n/\n/user-guide/getting-started/\n/user-guide/configuration-options/\n/license/\n```\n\n[Source 5] ID: bf8e0e92f71454aeddea\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > Writing with Markdown > Internal links > Linking from raw HTML\nwriting-your-docs | Writing your docs > Writing with Markdown > Internal links > Linking from raw HTML\n\nMarkdown allows document authors to fall back to raw HTML when the Markdown\nsyntax does not meets the author's needs.\n\nMkDocs does not limit Markdown in this\nregard.\n\nHowever, as all raw HTML is ignored by the Markdown parser, MkDocs is\nnot able to validate or convert links contained in raw HTML.\n\nWhen including\ninternal links within raw HTML, you will need to manually format the link\nappropriately for the rendered document.",
+        "name": "search_mkdocs_docs",
+        "tool_call_id": "ade3ff93-91b2-4111-a6d3-a2c8c6da36aa",
+        "status": "success"
+      },
+      {
+        "type": "ai",
+        "content": "The copyright line for your `mkdocs.yml` file should be set using the current year, which is **2026** [Source 1]. \n\nExample:\n```yaml\ncopyright: \"© 2026 Your Project Name\"\n```\n\nThis line will be included in the documentation based on the theme configuration [Source 1].",
+        "tool_calls": []
+      }
+    ],
+    "retrieval": [
+      {
+        "query": "copyright",
+        "rewritten_query": "copyright",
+        "strategy": "full",
+        "branches": {
+          "semantic_original": [
+            {
+              "id": "03ae2ae913b733d757be",
+              "cosine_distance": 0.2611558437347412
+            },
+            {
+              "id": "fee8cba1964c133d2f63",
+              "cosine_distance": 0.37674498558044434
+            },
+            {
+              "id": "d9fb03b6ed9890acf389",
+              "cosine_distance": 0.3850332498550415
+            },
+            {
+              "id": "3df76825c9eca87cd68f",
+              "cosine_distance": 0.38704007863998413
+            },
+            {
+              "id": "1f6bf77bfae52e46025f",
+              "cosine_distance": 0.40072500705718994
+            },
+            {
+              "id": "bf8e0e92f71454aeddea",
+              "cosine_distance": 0.4019238352775574
+            },
+            {
+              "id": "b83aa4c1e9d57574cf3b",
+              "cosine_distance": 0.40470337867736816
+            },
+            {
+              "id": "a5e0eff39a976d3857d7",
+              "cosine_distance": 0.4056784510612488
+            },
+            {
+              "id": "9dc8ebafc5930dff6fd9",
+              "cosine_distance": 0.4099944233894348
+            },
+            {
+              "id": "a6891b7614769167ce43",
+              "cosine_distance": 0.41504448652267456
+            }
+          ],
+          "bm25_original": [
+            {
+              "id": "03ae2ae913b733d757be",
+              "bm25_score": 8.969999768254556
+            }
+          ],
+          "semantic_rewritten": [
+            {
+              "id": "03ae2ae913b733d757be",
+              "cosine_distance": 0.2611558437347412
+            },
+            {
+              "id": "fee8cba1964c133d2f63",
+              "cosine_distance": 0.37674498558044434
+            },
+            {
+              "id": "d9fb03b6ed9890acf389",
+              "cosine_distance": 0.3850332498550415
+            },
+            {
+              "id": "3df76825c9eca87cd68f",
+              "cosine_distance": 0.38704007863998413
+            },
+            {
+              "id": "1f6bf77bfae52e46025f",
+              "cosine_distance": 0.40072500705718994
+            },
+            {
+              "id": "bf8e0e92f71454aeddea",
+              "cosine_distance": 0.4019238352775574
+            },
+            {
+              "id": "b83aa4c1e9d57574cf3b",
+              "cosine_distance": 0.40470337867736816
+            },
+            {
+              "id": "a5e0eff39a976d3857d7",
+              "cosine_distance": 0.4056784510612488
+            },
+            {
+              "id": "9dc8ebafc5930dff6fd9",
+              "cosine_distance": 0.4099944233894348
+            },
+            {
+              "id": "a6891b7614769167ce43",
+              "cosine_distance": 0.41504448652267456
+            }
+          ]
+        },
+        "raw_candidates": 21,
+        "unique_candidates": 10,
+        "duplicates_removed": 11,
+        "candidate_ranking": [
+          {
+            "id": "03ae2ae913b733d757be",
+            "metadata": {
+              "heading": "Configuration > Project information > copyright",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 31,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": 1.1344891786575317
+          },
+          {
+            "id": "fee8cba1964c133d2f63",
+            "metadata": {
+              "heading": "Writing your docs > Writing with Markdown > Internal links > Linking to images and media",
+              "tokens": 240,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -10.032190322875977
+          },
+          {
+            "id": "b83aa4c1e9d57574cf3b",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/choosing-your-theme.md",
+              "source": "docs/user-guide/choosing-your-theme.md",
+              "tokens": 94,
+              "heading": "Choosing your Theme > Third Party Themes",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -10.219950675964355
+          },
+          {
+            "id": "a5e0eff39a976d3857d7",
+            "metadata": {
+              "tokens": 134,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": -10.381441116333008
+          },
+          {
+            "id": "bf8e0e92f71454aeddea",
+            "metadata": {
+              "tokens": 115,
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > Writing with Markdown > Internal links > Linking from raw HTML",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -10.515422821044922
+          },
+          {
+            "id": "3df76825c9eca87cd68f",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "tokens": 86,
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": -10.649120330810547
+          },
+          {
+            "id": "a6891b7614769167ce43",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "heading": "Configuration > Documentation layout > draft_docs",
+              "tokens": 106
+            },
+            "rerank_score": -10.712358474731445
+          },
+          {
+            "id": "9dc8ebafc5930dff6fd9",
+            "metadata": {
+              "heading": "Configuration > Project information > edit_uri",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 123,
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": -10.744306564331055
+          },
+          {
+            "id": "d9fb03b6ed9890acf389",
+            "metadata": {
+              "heading": "Writing your docs > Writing with Markdown > Internal links > Linking to images and media",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "tokens": 65,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -10.927355766296387
+          },
+          {
+            "id": "1f6bf77bfae52e46025f",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 82,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > Writing with Markdown > Internal links",
+              "source": "docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -11.054678916931152
+          }
+        ],
+        "final_chunks": [
+          {
+            "id": "03ae2ae913b733d757be",
+            "text": "configuration | Configuration > Project information > copyright\n\nSet the copyright information to be included in the documentation by the theme.\n\n**default**: `null`",
+            "metadata": {
+              "heading": "Configuration > Project information > copyright",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 31,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": 1.1344891786575317
+          },
+          {
+            "id": "fee8cba1964c133d2f63",
+            "text": "writing-your-docs | Writing your docs > Writing with Markdown > Internal links > Linking to images and media\n\nAs well as the Markdown source files, you can also include other file types in\nyour documentation, which will be copied across when generating your\ndocumentation site.\n\nThese might include images and other media.\n\nFor example, if your project documentation needed to include a [GitHub Pages\nCNAME file] and a PNG formatted screenshot image then your file layout might\nlook as follows:\n\n```text\nmkdocs.yml\ndocs/\n    CNAME\n    index.md\n    about.md\n    license.md\n    img/\n        screenshot.png\n```\n\nTo include images in your documentation source files, simply use any of the\nregular Markdown image syntaxes:\n\n```Markdown\nCupcake indexer is a snazzy new project for indexing small cakes.\n\n![Screenshot](img/screenshot.png)\n\n*Above: Cupcake indexer in progress*\n```\n\nYour image will now be embedded when you build the documentation, and should\nalso be previewed if you're working on the documentation with a Markdown editor.",
+            "metadata": {
+              "heading": "Writing your docs > Writing with Markdown > Internal links > Linking to images and media",
+              "tokens": 240,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -10.032190322875977
+          },
+          {
+            "id": "b83aa4c1e9d57574cf3b",
+            "text": "choosing-your-theme | Choosing your Theme > Third Party Themes\n\nA list of third party themes can be found at the [community wiki] page and [the ranked catalog][catalog].\n\nIf you have created your own, please add them there.\n\nWARNING: Installing an MkDocs theme means installing a Python package and executing any code that the author has put in there.\n\nSo, exercise the usual caution; there's no attempt at sandboxing.",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/choosing-your-theme.md",
+              "source": "docs/user-guide/choosing-your-theme.md",
+              "tokens": 94,
+              "heading": "Choosing your Theme > Third Party Themes",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -10.219950675964355
+          },
+          {
+            "id": "a5e0eff39a976d3857d7",
+            "text": "writing-your-docs | Writing your docs > File layout\n\n```text\n/\n/about/\n/license/\n```\n\nYou can also include your Markdown files in nested directories if that better\nsuits your documentation layout.\n\n```text\ndocs/\n    index.md\n    user-guide/getting-started.md\n    user-guide/configuration-options.md\n    license.md\n```\n\nSource files inside nested directories will cause pages to be generated with\nnested URLs, like so:\n\n```text\n/\n/user-guide/getting-started/\n/user-guide/configuration-options/\n/license/\n```",
+            "metadata": {
+              "tokens": 134,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": -10.381441116333008
+          },
+          {
+            "id": "bf8e0e92f71454aeddea",
+            "text": "writing-your-docs | Writing your docs > Writing with Markdown > Internal links > Linking from raw HTML\n\nMarkdown allows document authors to fall back to raw HTML when the Markdown\nsyntax does not meets the author's needs.\n\nMkDocs does not limit Markdown in this\nregard.\n\nHowever, as all raw HTML is ignored by the Markdown parser, MkDocs is\nnot able to validate or convert links contained in raw HTML.\n\nWhen including\ninternal links within raw HTML, you will need to manually format the link\nappropriately for the rendered document.",
+            "metadata": {
+              "tokens": 115,
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > Writing with Markdown > Internal links > Linking from raw HTML",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -10.515422821044922
+          }
+        ],
+        "warnings": [],
+        "seconds": 0.868
+      }
+    ],
+    "images": [],
+    "seconds": 77.787,
+    "tool_errors": [],
+    "expected_tools": [
+      "search_mkdocs_docs",
+      "get_time"
+    ],
+    "called_tools": [
+      "get_time",
+      "search_mkdocs_docs"
+    ],
+    "tool_selection_correct": true,
+    "repeat": 1
+  },
+  {
+    "question": "Hi, what can you help me with?",
+    "answer": "I can help you with anything related to MkDocs, such as configuration, site setup, documentation, commands, or troubleshooting. Let me know what you need!",
+    "trace": [
+      {
+        "type": "human",
+        "content": "Hi, what can you help me with?"
+      },
+      {
+        "type": "ai",
+        "content": "I can help you with anything related to MkDocs, such as configuration, site setup, documentation, commands, or troubleshooting. Let me know what you need!",
+        "tool_calls": []
+      }
+    ],
+    "retrieval": [],
+    "images": [],
+    "seconds": 4.906,
+    "tool_errors": [],
+    "expected_tools": [],
+    "called_tools": [],
+    "tool_selection_correct": true,
+    "repeat": 1
+  },
+  {
+    "question": "What does use_directory_urls do in mkdocs.yml?",
+    "answer": "The `use_directory_urls` setting in `mkdocs.yml` controls how internal links are resolved within the generated documentation. When `use_directory_urls` is set to `true`, MkDocs uses directory paths (e.g., `/about/`) in the URLs for navigation, which is useful when the site is hosted in a subdirectory of a domain. This ensures that relative links between pages work correctly without requiring the full domain path.\n\nHowever, if `use_directory_urls` is set to `false`, MkDocs uses a simpler path structure (e.g., `about/`) that may not work properly when navigating between pages, especially if the site is hosted in a subdirectory. This is because internal links will not resolve correctly without the proper path context.\n\nIn practice, setting `use_directory_urls: false` is often recommended when the site is built locally or when using the `file://` scheme (e.g., for local file serving), as it ensures internal links function correctly within the local file structure [Source 1].\n\nThus, `use_directory_urls` ensures that internal links between pages are properly resolved based on the site's URL structure.",
+    "trace": [
+      {
+        "type": "human",
+        "content": "What does use_directory_urls do in mkdocs.yml?"
+      },
+      {
+        "type": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "use_directory_urls in mkdocs.yml"
+            },
+            "id": "7c6a5657-bccb-43a5-adb8-af732ce59899",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "content": "[Source 1] ID: 4b89239af11df2e436c6\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/deploying-your-docs.md\nHeading: Deploying your docs > Local Files\ndeploying-your-docs | Deploying your docs > Local Files\n\nIn fact, a few\nsettings will need to be customized in very specific ways.\n\n-   [site_url]:\n\n    The `site_url` must be set to an empty string, which instructs MkDocs to\n    build your site so that it will work with the `file://` scheme.\n\n    ```yaml\n    site_url: \"\"\n    ```\n\n-   [use_directory_urls]:\n\n    Set `use_directory_urls` to `false`. Otherwise, internal links between\n    pages will not work properly.\n\n    ```yaml\n    use_directory_urls: false\n    ```\n\n-   [search]:\n\n    You will need to either disable the search plugin, or use a third-party\n    search plugin which is specifically designed to work with the `file://`\n    scheme. To disable all plugins, set the `plugins` setting to an empty list.\n\n    ```yaml\n    plugins: []\n    ```\n\n    If you have other plugins enabled, simply ensure that `search` is not\n    included in the list.\n\nWhen writing your documentation, it is imperative that all internal links use\nrelative URLs as [documented][internal links].\n\n[Source 2] ID: c5f4faebd5f6723b7ea0\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > File layout\nwriting-your-docs | Writing your docs > File layout\n\nYour documentation source should be written as regular Markdown files (see\n[Writing with Markdown](#writing-with-markdown) below), and placed in the\n[documentation directory](configuration.md#docs_dir).\n\nBy default, this directory\nwill be named `docs` and will exist at the top level of your project, alongside\nthe `mkdocs.yml` configuration file.\n\nThe simplest project you can create will look something like this:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n```\n\nBy convention your project homepage should be named `index.md` (see [Index\npages](#index-pages) below for details).\n\nAny of the following file\nextensions may be used for your Markdown source files: `markdown`, `mdown`,\n`mkdn`, `mkd`, `md`.\n\nAll Markdown files included in your documentation\ndirectory will be rendered in the built site regardless of any settings.\n\nNOTE:\nFiles and directories with names which begin with a dot (for example: `.foo.md` or `.bar/baz.md`) are ignored by MkDocs.\n\nThis can be overridden with the [`exclude_docs` config](configuration.md#exclude_docs).\n\nYou can also create multi-page documentation, by creating several Markdown\nfiles:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n    about.md\n    license.md\n```\n\nThe file layout you use determines the URLs that are used for the generated\npages.\n\nGiven the above layout, pages would be generated for the following URLs:\n\n[Source 3] ID: c7cac46de9df0bc30141\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Introduction\nconfiguration | Configuration > Introduction\n\nProject settings are configured by default using a YAML configuration file in\nthe project directory named `mkdocs.yml`.\n\nYou can specify another path for it\nby using the `-f`/`--config-file` option (see `mkdocs build --help`).\n\n[Source 4] ID: 8e7d81b56e9adcca0ccf\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Documentation layout > nav\nconfiguration | Configuration > Documentation layout > nav\n\nHowever, sometimes the MkDocs site is hosted in a subdirectory of a project's\nsite and you may want to link to other parts of the same site without including\nthe full domain.\n\nIn that case, you may use an appropriate relative URL.\n\n```yaml\nsite_url: https://example.com/foo/\n\nnav:\n  - Home: '../'\n  - 'User Guide': 'user-guide.md'\n  - 'Bug Tracker': '/bugs/'\n```\n\nIn the above example, two different styles of external links are used.\n\nFirst,\nnote that the `site_url` indicates that the MkDocs site is hosted in the `/foo/`\nsubdirectory of the domain.\n\nTherefore, the `Home` navigation item is a relative\nlink that steps up one level to the server root and effectively points to\n`https://example.com/`.\n\nThe `Bug Tracker` item uses an absolute path from the\nserver root and effectively points to `https://example.com/bugs/`.\n\nOf course, the\n`User Guide` points to a local MkDocs page.\n\n**default**: By default `nav` will contain an alphanumerically sorted, nested\nlist of all the Markdown files found within the `docs_dir` and its\nsub-directories.\n\nIndex files will always be listed first within a sub-section.\n\n[Source 5] ID: 4e76ef873100136af7f3\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Special YAML tags > Paths relative to the current file or site\nconfiguration | Configuration > Special YAML tags > Paths relative to the current file or site\n\n```yaml\nmarkdown_extensions:\n  - pymdownx.snippets:\n      base_path: !relative  # Relative to the current Markdown file\n```\n\nThis allows the [pymdownx.snippets] extension to include files relative to the current Markdown file, which without this tag it would have no way of knowing.\n\n> NOTE: Even for the default case, any extension's base path is technically the *current working directory* although the assumption is that it's the *directory of mkdocs.yml*.\n\nSo even if you don't want the paths to be relative, to improve the default behavior, always prefer to use this idiom:\n>\n> ```yaml\n> markdown_extensions:\n>   - pymdownx.snippets:\n>       base_path: !relative $config_dir  # Relative to the root directory with mkdocs.yml\n> ```",
+        "name": "search_mkdocs_docs",
+        "tool_call_id": "7c6a5657-bccb-43a5-adb8-af732ce59899",
+        "status": "success"
+      },
+      {
+        "type": "ai",
+        "content": "The `use_directory_urls` setting in `mkdocs.yml` controls how internal links are resolved within the generated documentation. When `use_directory_urls` is set to `true`, MkDocs uses directory paths (e.g., `/about/`) in the URLs for navigation, which is useful when the site is hosted in a subdirectory of a domain. This ensures that relative links between pages work correctly without requiring the full domain path.\n\nHowever, if `use_directory_urls` is set to `false`, MkDocs uses a simpler path structure (e.g., `about/`) that may not work properly when navigating between pages, especially if the site is hosted in a subdirectory. This is because internal links will not resolve correctly without the proper path context.\n\nIn practice, setting `use_directory_urls: false` is often recommended when the site is built locally or when using the `file://` scheme (e.g., for local file serving), as it ensures internal links function correctly within the local file structure [Source 1].\n\nThus, `use_directory_urls` ensures that internal links between pages are properly resolved based on the site's URL structure.",
+        "tool_calls": []
+      }
+    ],
+    "retrieval": [
+      {
+        "query": "use_directory_urls in mkdocs.yml",
+        "rewritten_query": "use_directory_urls: true in mkdocs.yml",
+        "strategy": "full",
+        "branches": {
+          "semantic_original": [
+            {
+              "id": "4b89239af11df2e436c6",
+              "cosine_distance": 0.23238301277160645
+            },
+            {
+              "id": "8e7d81b56e9adcca0ccf",
+              "cosine_distance": 0.2603839635848999
+            },
+            {
+              "id": "d1297a22d2f0ef898bef",
+              "cosine_distance": 0.2604202628135681
+            },
+            {
+              "id": "3e525b4504d9d75ab9eb",
+              "cosine_distance": 0.26418817043304443
+            },
+            {
+              "id": "e75602d39247c89d0be2",
+              "cosine_distance": 0.26972854137420654
+            },
+            {
+              "id": "c5f4faebd5f6723b7ea0",
+              "cosine_distance": 0.2764369249343872
+            },
+            {
+              "id": "e95b6984018b74ec8702",
+              "cosine_distance": 0.27720528841018677
+            },
+            {
+              "id": "c7cac46de9df0bc30141",
+              "cosine_distance": 0.2776064872741699
+            },
+            {
+              "id": "2ab1e2632097a4f43ace",
+              "cosine_distance": 0.2778671979904175
+            },
+            {
+              "id": "b84f35e551c173937e8a",
+              "cosine_distance": 0.2821114659309387
+            }
+          ],
+          "bm25_original": [
+            {
+              "id": "7277452d03c91db38218",
+              "bm25_score": 16.28765981518953
+            },
+            {
+              "id": "4b89239af11df2e436c6",
+              "bm25_score": 16.075493491332274
+            },
+            {
+              "id": "e75602d39247c89d0be2",
+              "bm25_score": 14.177409052501565
+            },
+            {
+              "id": "e782137fb2b8abd049c8",
+              "bm25_score": 12.928295424182327
+            },
+            {
+              "id": "c5f4faebd5f6723b7ea0",
+              "bm25_score": 10.806598536833741
+            },
+            {
+              "id": "f6085f6e63132a02226e",
+              "bm25_score": 7.7950040633892455
+            },
+            {
+              "id": "c7cac46de9df0bc30141",
+              "bm25_score": 7.481779776870895
+            },
+            {
+              "id": "38ef1f6047a6f3be2b72",
+              "bm25_score": 7.165837020821099
+            },
+            {
+              "id": "3e525b4504d9d75ab9eb",
+              "bm25_score": 6.797718106103666
+            },
+            {
+              "id": "4e76ef873100136af7f3",
+              "bm25_score": 6.712491780646484
+            }
+          ],
+          "semantic_rewritten": [
+            {
+              "id": "e75602d39247c89d0be2",
+              "cosine_distance": 0.21306949853897095
+            },
+            {
+              "id": "4b89239af11df2e436c6",
+              "cosine_distance": 0.2224642038345337
+            },
+            {
+              "id": "7277452d03c91db38218",
+              "cosine_distance": 0.2443564534187317
+            },
+            {
+              "id": "2ab1e2632097a4f43ace",
+              "cosine_distance": 0.25994908809661865
+            },
+            {
+              "id": "8e7d81b56e9adcca0ccf",
+              "cosine_distance": 0.26547276973724365
+            },
+            {
+              "id": "d1297a22d2f0ef898bef",
+              "cosine_distance": 0.26929759979248047
+            },
+            {
+              "id": "e95b6984018b74ec8702",
+              "cosine_distance": 0.275080144405365
+            },
+            {
+              "id": "b9c274c8b4831ee1f337",
+              "cosine_distance": 0.2769724130630493
+            },
+            {
+              "id": "7d37ef306922e1a7446d",
+              "cosine_distance": 0.2773814797401428
+            },
+            {
+              "id": "3e525b4504d9d75ab9eb",
+              "cosine_distance": 0.2810860872268677
+            }
+          ]
+        },
+        "raw_candidates": 30,
+        "unique_candidates": 17,
+        "duplicates_removed": 13,
+        "candidate_ranking": [
+          {
+            "id": "4b89239af11df2e436c6",
+            "metadata": {
+              "heading": "Deploying your docs > Local Files",
+              "tokens": 267,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/deploying-your-docs.md",
+              "source": "docs/user-guide/deploying-your-docs.md"
+            },
+            "rerank_score": 5.707798957824707
+          },
+          {
+            "id": "c5f4faebd5f6723b7ea0",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "tokens": 368,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": 4.194689750671387
+          },
+          {
+            "id": "c7cac46de9df0bc30141",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Introduction",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 69
+            },
+            "rerank_score": 3.834709644317627
+          },
+          {
+            "id": "8e7d81b56e9adcca0ccf",
+            "metadata": {
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 315,
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": 3.1389288902282715
+          },
+          {
+            "id": "4e76ef873100136af7f3",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 219,
+              "heading": "Configuration > Special YAML tags > Paths relative to the current file or site",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": 2.5208232402801514
+          },
+          {
+            "id": "3e525b4504d9d75ab9eb",
+            "metadata": {
+              "heading": "Customizing Your Theme > Using the theme custom_dir",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/customizing-your-theme.md",
+              "tokens": 249,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/customizing-your-theme.md"
+            },
+            "rerank_score": 2.1660115718841553
+          },
+          {
+            "id": "e75602d39247c89d0be2",
+            "metadata": {
+              "tokens": 295,
+              "heading": "Configuration > Live Reloading > use_directory_urls",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": 1.8589332103729248
+          },
+          {
+            "id": "7277452d03c91db38218",
+            "metadata": {
+              "tokens": 205,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Live Reloading > use_directory_urls",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": 1.7453677654266357
+          },
+          {
+            "id": "b84f35e551c173937e8a",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/deploying-your-docs.md",
+              "tokens": 92,
+              "source": "docs/user-guide/deploying-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Deploying your docs > 404 Pages"
+            },
+            "rerank_score": 1.2709667682647705
+          },
+          {
+            "id": "38ef1f6047a6f3be2b72",
+            "metadata": {
+              "heading": "Configuration > Configuration Inheritance",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "source": "docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 371
+            },
+            "rerank_score": 0.9918021559715271
+          },
+          {
+            "id": "2ab1e2632097a4f43ace",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 129,
+              "heading": "Configuration > Live Reloading > watch",
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": 0.7841768264770508
+          },
+          {
+            "id": "7d37ef306922e1a7446d",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Special YAML tags > Paths relative to the current file or site",
+              "tokens": 243,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": 0.7085551023483276
+          },
+          {
+            "id": "d1297a22d2f0ef898bef",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/deploying-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/deploying-your-docs.md",
+              "heading": "Deploying your docs > Other Providers",
+              "tokens": 152
+            },
+            "rerank_score": 0.4434038996696472
+          },
+          {
+            "id": "f6085f6e63132a02226e",
+            "metadata": {
+              "source": "docs/user-guide/localizing-your-theme.md",
+              "tokens": 76,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/localizing-your-theme.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Localizing Your Theme > Usage"
+            },
+            "rerank_score": 0.3173813819885254
+          },
+          {
+            "id": "e95b6984018b74ec8702",
+            "metadata": {
+              "tokens": 188,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout > Index pages"
+            },
+            "rerank_score": 0.1514633148908615
+          },
+          {
+            "id": "e782137fb2b8abd049c8",
+            "metadata": {
+              "tokens": 111,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/deploying-your-docs.md",
+              "source": "docs/user-guide/deploying-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Deploying your docs > 404 Pages"
+            },
+            "rerank_score": -1.64607834815979
+          },
+          {
+            "id": "b9c274c8b4831ee1f337",
+            "metadata": {
+              "heading": "Configuration > Documentation layout > validation > Validation of absolute links",
+              "tokens": 116,
+              "source": "docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": -3.432037830352783
+          }
+        ],
+        "final_chunks": [
+          {
+            "id": "4b89239af11df2e436c6",
+            "text": "deploying-your-docs | Deploying your docs > Local Files\n\nIn fact, a few\nsettings will need to be customized in very specific ways.\n\n-   [site_url]:\n\n    The `site_url` must be set to an empty string, which instructs MkDocs to\n    build your site so that it will work with the `file://` scheme.\n\n    ```yaml\n    site_url: \"\"\n    ```\n\n-   [use_directory_urls]:\n\n    Set `use_directory_urls` to `false`. Otherwise, internal links between\n    pages will not work properly.\n\n    ```yaml\n    use_directory_urls: false\n    ```\n\n-   [search]:\n\n    You will need to either disable the search plugin, or use a third-party\n    search plugin which is specifically designed to work with the `file://`\n    scheme. To disable all plugins, set the `plugins` setting to an empty list.\n\n    ```yaml\n    plugins: []\n    ```\n\n    If you have other plugins enabled, simply ensure that `search` is not\n    included in the list.\n\nWhen writing your documentation, it is imperative that all internal links use\nrelative URLs as [documented][internal links].",
+            "metadata": {
+              "heading": "Deploying your docs > Local Files",
+              "tokens": 267,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/deploying-your-docs.md",
+              "source": "docs/user-guide/deploying-your-docs.md"
+            },
+            "rerank_score": 5.707798957824707
+          },
+          {
+            "id": "c5f4faebd5f6723b7ea0",
+            "text": "writing-your-docs | Writing your docs > File layout\n\nYour documentation source should be written as regular Markdown files (see\n[Writing with Markdown](#writing-with-markdown) below), and placed in the\n[documentation directory](configuration.md#docs_dir).\n\nBy default, this directory\nwill be named `docs` and will exist at the top level of your project, alongside\nthe `mkdocs.yml` configuration file.\n\nThe simplest project you can create will look something like this:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n```\n\nBy convention your project homepage should be named `index.md` (see [Index\npages](#index-pages) below for details).\n\nAny of the following file\nextensions may be used for your Markdown source files: `markdown`, `mdown`,\n`mkdn`, `mkd`, `md`.\n\nAll Markdown files included in your documentation\ndirectory will be rendered in the built site regardless of any settings.\n\nNOTE:\nFiles and directories with names which begin with a dot (for example: `.foo.md` or `.bar/baz.md`) are ignored by MkDocs.\n\nThis can be overridden with the [`exclude_docs` config](configuration.md#exclude_docs).\n\nYou can also create multi-page documentation, by creating several Markdown\nfiles:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n    about.md\n    license.md\n```\n\nThe file layout you use determines the URLs that are used for the generated\npages.\n\nGiven the above layout, pages would be generated for the following URLs:",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "tokens": 368,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": 4.194689750671387
+          },
+          {
+            "id": "c7cac46de9df0bc30141",
+            "text": "configuration | Configuration > Introduction\n\nProject settings are configured by default using a YAML configuration file in\nthe project directory named `mkdocs.yml`.\n\nYou can specify another path for it\nby using the `-f`/`--config-file` option (see `mkdocs build --help`).",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Introduction",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 69
+            },
+            "rerank_score": 3.834709644317627
+          },
+          {
+            "id": "8e7d81b56e9adcca0ccf",
+            "text": "configuration | Configuration > Documentation layout > nav\n\nHowever, sometimes the MkDocs site is hosted in a subdirectory of a project's\nsite and you may want to link to other parts of the same site without including\nthe full domain.\n\nIn that case, you may use an appropriate relative URL.\n\n```yaml\nsite_url: https://example.com/foo/\n\nnav:\n  - Home: '../'\n  - 'User Guide': 'user-guide.md'\n  - 'Bug Tracker': '/bugs/'\n```\n\nIn the above example, two different styles of external links are used.\n\nFirst,\nnote that the `site_url` indicates that the MkDocs site is hosted in the `/foo/`\nsubdirectory of the domain.\n\nTherefore, the `Home` navigation item is a relative\nlink that steps up one level to the server root and effectively points to\n`https://example.com/`.\n\nThe `Bug Tracker` item uses an absolute path from the\nserver root and effectively points to `https://example.com/bugs/`.\n\nOf course, the\n`User Guide` points to a local MkDocs page.\n\n**default**: By default `nav` will contain an alphanumerically sorted, nested\nlist of all the Markdown files found within the `docs_dir` and its\nsub-directories.\n\nIndex files will always be listed first within a sub-section.",
+            "metadata": {
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 315,
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": 3.1389288902282715
+          },
+          {
+            "id": "4e76ef873100136af7f3",
+            "text": "configuration | Configuration > Special YAML tags > Paths relative to the current file or site\n\n```yaml\nmarkdown_extensions:\n  - pymdownx.snippets:\n      base_path: !relative  # Relative to the current Markdown file\n```\n\nThis allows the [pymdownx.snippets] extension to include files relative to the current Markdown file, which without this tag it would have no way of knowing.\n\n> NOTE: Even for the default case, any extension's base path is technically the *current working directory* although the assumption is that it's the *directory of mkdocs.yml*.\n\nSo even if you don't want the paths to be relative, to improve the default behavior, always prefer to use this idiom:\n>\n> ```yaml\n> markdown_extensions:\n>   - pymdownx.snippets:\n>       base_path: !relative $config_dir  # Relative to the root directory with mkdocs.yml\n> ```",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 219,
+              "heading": "Configuration > Special YAML tags > Paths relative to the current file or site",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": 2.5208232402801514
+          }
+        ],
+        "warnings": [],
+        "seconds": 2.553
+      }
+    ],
+    "images": [],
+    "seconds": 56.048,
+    "tool_errors": [],
+    "expected_tools": [
+      "search_mkdocs_docs"
+    ],
+    "called_tools": [
+      "search_mkdocs_docs"
+    ],
+    "tool_selection_correct": true,
+    "repeat": 1
+  },
+  {
+    "question": "How can I organize pages into nested categories?",
+    "answer": "In MkDocs, you can organize pages into nested categories by structuring your Markdown files in nested directories and configuring the navigation to reflect this hierarchy. Here's how:\n\n1. **Directory Structure**: Place your Markdown files in nested directories to mirror your desired category structure. For example:\n   ```\n   docs/\n     user-guide/\n       getting-started.md\n       configuration-options.md\n     about/\n       license.md\n       release-notes.md\n   ```\n\n2. **Automatic URL Generation**: MkDocs automatically generates URLs based on the directory structure. For instance:\n   - `/user-guide/getting-started/`\n   - `/user-guide/configuration-options/`\n   - `/about/license/`\n\n3. **Navigation Configuration**: Define the navigation in your `mkdocs.yml` file to group pages under sections. Example:\n   ```yaml\n   nav:\n     User Guide:\n       - Getting Started: user-guide/getting-started.md\n       - Configuration Options: user-guide/configuration-options.md\n     About:\n       - License: about/license.md\n       - Release Notes: about/release-notes.md\n   ```\n\nThis setup creates a hierarchical navigation structure that users can navigate through, with sections acting as containers for child pages and sub-sections [Source 2].\n\nNote: While nesting sections is supported, avoid over-complicating the hierarchy to ensure usability and ease of navigation [Source 2]. Pages not explicitly listed in the navigation will still be rendered but won't appear in the global navigation or in \"previous/next\" links [Source 2].",
+    "trace": [
+      {
+        "type": "human",
+        "content": "How can I organize pages into nested categories?"
+      },
+      {
+        "type": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "organize pages into nested categories"
+            },
+            "id": "46f11e67-08af-4d9c-9c06-fdb48d0b8e96",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "content": "[Source 1] ID: a5e0eff39a976d3857d7\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > File layout\nwriting-your-docs | Writing your docs > File layout\n\n```text\n/\n/about/\n/license/\n```\n\nYou can also include your Markdown files in nested directories if that better\nsuits your documentation layout.\n\n```text\ndocs/\n    index.md\n    user-guide/getting-started.md\n    user-guide/configuration-options.md\n    license.md\n```\n\nSource files inside nested directories will cause pages to be generated with\nnested URLs, like so:\n\n```text\n/\n/user-guide/getting-started/\n/user-guide/configuration-options/\n/license/\n```\n\n[Source 2] ID: af9760ad8f36ec93a31d\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > File layout > Configure Pages and Navigation\nwriting-your-docs | Writing your docs > File layout > Configure Pages and Navigation\n\nUnder the \"User\nGuide\" section two pages are listed: \"Writing your docs\" and \"Styling your\ndocs.\" Under the \"About\" section two more pages are listed: \"License\" and\n\"Release Notes.\"\n\nNote that a section cannot have a page assigned to it.\n\nSections are only\ncontainers for child pages and sub-sections.\n\nYou may nest sections as deeply as\nyou like.\n\nHowever, be careful that you don't make it too difficult for your\nusers to navigate through the site navigation by over-complicating the nesting.\n\nWhile sections may mirror your directory structure, they do not have to.\n\nAny pages not listed in your navigation configuration will still be rendered and\nincluded with the built site, however, they will not be linked from the global\nnavigation and will not be included in the `previous` and `next` links.\n\nSuch\npages will be \"hidden\" unless linked to directly.\n\n[Source 3] ID: 63736dfd31aace805a7b\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Formatting options > markdown_extensions\nconfiguration | Configuration > Formatting options > markdown_extensions\n\nMkDocs uses the [Python Markdown][pymkd] library to translate Markdown files\ninto HTML.\n\nPython Markdown supports a variety of [extensions][pymdk-extensions]\nthat customize how pages are formatted.\n\nThis setting lets you enable a list of\nextensions beyond the ones that MkDocs uses by default (`meta`, `toc`, `tables`,\nand `fenced_code`).\n\nFor example, to enable the [SmartyPants typography extension][smarty], use:\n\n```yaml\nmarkdown_extensions:\n  - smarty\n```\n\nSome extensions provide configuration options of their own.\n\nIf you would like to\nset any configuration options, then you can nest a key/value mapping\n(`option_name: option value`) of any options that a given extension supports.\n\nSee the documentation for the extension you are using to determine what options\nthey support.\n\n[Source 4] ID: 857f651a4952714e56a3\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md\nHeading: Writing your docs > Writing with Markdown > Fenced code blocks\nwriting-your-docs | Writing your docs > Writing with Markdown > Fenced code blocks\n\nNote that fenced code blocks can not be indented.\n\nTherefore, they cannot be\nnested inside list items, blockquotes, etc.\n\n[fenced code blocks]: https://python-markdown.github.io/extensions/fenced_code_blocks/\n\n[Source 5] ID: 7d0d80b11593e7a736d1\nURL: https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md\nHeading: Configuration > Formatting options > plugins\nconfiguration | Configuration > Formatting options > plugins\n\nTo define options for a given plugin, use a nested set of key/value pairs:\n\n```yaml\nplugins:\n  - search\n  - your_other_plugin:\n      option1: value\n      option2: other value\n```\n\nTo completely disable all plugins, including any defaults, set the `plugins`\nsetting to an empty list:\n\n```yaml\nplugins: []\n```",
+        "name": "search_mkdocs_docs",
+        "tool_call_id": "46f11e67-08af-4d9c-9c06-fdb48d0b8e96",
+        "status": "success"
+      },
+      {
+        "type": "ai",
+        "content": "In MkDocs, you can organize pages into nested categories by structuring your Markdown files in nested directories and configuring the navigation to reflect this hierarchy. Here's how:\n\n1. **Directory Structure**: Place your Markdown files in nested directories to mirror your desired category structure. For example:\n   ```\n   docs/\n     user-guide/\n       getting-started.md\n       configuration-options.md\n     about/\n       license.md\n       release-notes.md\n   ```\n\n2. **Automatic URL Generation**: MkDocs automatically generates URLs based on the directory structure. For instance:\n   - `/user-guide/getting-started/`\n   - `/user-guide/configuration-options/`\n   - `/about/license/`\n\n3. **Navigation Configuration**: Define the navigation in your `mkdocs.yml` file to group pages under sections. Example:\n   ```yaml\n   nav:\n     User Guide:\n       - Getting Started: user-guide/getting-started.md\n       - Configuration Options: user-guide/configuration-options.md\n     About:\n       - License: about/license.md\n       - Release Notes: about/release-notes.md\n   ```\n\nThis setup creates a hierarchical navigation structure that users can navigate through, with sections acting as containers for child pages and sub-sections [Source 2].\n\nNote: While nesting sections is supported, avoid over-complicating the hierarchy to ensure usability and ease of navigation [Source 2]. Pages not explicitly listed in the navigation will still be rendered but won't appear in the global navigation or in \"previous/next\" links [Source 2].",
+        "tool_calls": []
+      }
+    ],
+    "retrieval": [
+      {
+        "query": "organize pages into nested categories",
+        "rewritten_query": "how to organize mkdocs pages into nested categories",
+        "strategy": "full",
+        "branches": {
+          "semantic_original": [
+            {
+              "id": "3bc21e71d461291c64c9",
+              "cosine_distance": 0.3286585807800293
+            },
+            {
+              "id": "a5e0eff39a976d3857d7",
+              "cosine_distance": 0.33238738775253296
+            },
+            {
+              "id": "af9760ad8f36ec93a31d",
+              "cosine_distance": 0.34824419021606445
+            },
+            {
+              "id": "8e7d81b56e9adcca0ccf",
+              "cosine_distance": 0.35561370849609375
+            },
+            {
+              "id": "d4063ab7645d0d737c56",
+              "cosine_distance": 0.3600722551345825
+            },
+            {
+              "id": "10defa6f9e163cdadc0b",
+              "cosine_distance": 0.37732887268066406
+            },
+            {
+              "id": "aa556a958bddcb841614",
+              "cosine_distance": 0.37785935401916504
+            },
+            {
+              "id": "c673ccefdb1c60a8cd03",
+              "cosine_distance": 0.38217997550964355
+            },
+            {
+              "id": "86ff759bdd618c64fedf",
+              "cosine_distance": 0.382928729057312
+            },
+            {
+              "id": "f8c1b0db8da3950bea22",
+              "cosine_distance": 0.38379591703414917
+            }
+          ],
+          "bm25_original": [
+            {
+              "id": "a5e0eff39a976d3857d7",
+              "bm25_score": 6.654235936458554
+            },
+            {
+              "id": "e2001ec9d9924ff8a549",
+              "bm25_score": 4.949292147543997
+            },
+            {
+              "id": "0b637a29040a37aedecd",
+              "bm25_score": 4.821853887001402
+            },
+            {
+              "id": "857f651a4952714e56a3",
+              "bm25_score": 4.460457608312189
+            },
+            {
+              "id": "7d0d80b11593e7a736d1",
+              "bm25_score": 4.062070723018015
+            },
+            {
+              "id": "19a47db9067bbb2d40bc",
+              "bm25_score": 3.6561227780857335
+            },
+            {
+              "id": "63736dfd31aace805a7b",
+              "bm25_score": 3.2142061939329425
+            },
+            {
+              "id": "7b595ba64215fb55abc0",
+              "bm25_score": 3.188807301047298
+            },
+            {
+              "id": "b169588c22e2412fa00e",
+              "bm25_score": 2.9928442105004773
+            },
+            {
+              "id": "f3425cd1fa347fb16278",
+              "bm25_score": 2.898834366570923
+            }
+          ],
+          "semantic_rewritten": [
+            {
+              "id": "feee419ef1139a6797e8",
+              "cosine_distance": 0.2966964840888977
+            },
+            {
+              "id": "8e7d81b56e9adcca0ccf",
+              "cosine_distance": 0.3070176839828491
+            },
+            {
+              "id": "87d2a0d0712587d33eda",
+              "cosine_distance": 0.311115026473999
+            },
+            {
+              "id": "c673ccefdb1c60a8cd03",
+              "cosine_distance": 0.31264448165893555
+            },
+            {
+              "id": "841b9289b86a9bcda808",
+              "cosine_distance": 0.32339489459991455
+            },
+            {
+              "id": "3bc21e71d461291c64c9",
+              "cosine_distance": 0.3249549865722656
+            },
+            {
+              "id": "63736dfd31aace805a7b",
+              "cosine_distance": 0.3253443241119385
+            },
+            {
+              "id": "c5f4faebd5f6723b7ea0",
+              "cosine_distance": 0.3281733989715576
+            },
+            {
+              "id": "1f6bf77bfae52e46025f",
+              "cosine_distance": 0.33037418127059937
+            },
+            {
+              "id": "e95b6984018b74ec8702",
+              "cosine_distance": 0.346812903881073
+            }
+          ]
+        },
+        "raw_candidates": 30,
+        "unique_candidates": 25,
+        "duplicates_removed": 5,
+        "candidate_ranking": [
+          {
+            "id": "a5e0eff39a976d3857d7",
+            "metadata": {
+              "tokens": 134,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": -1.688685655593872
+          },
+          {
+            "id": "af9760ad8f36ec93a31d",
+            "metadata": {
+              "tokens": 207,
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation"
+            },
+            "rerank_score": -3.632375717163086
+          },
+          {
+            "id": "63736dfd31aace805a7b",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "source": "docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Configuration > Formatting options > markdown_extensions",
+              "tokens": 207
+            },
+            "rerank_score": -6.2488813400268555
+          },
+          {
+            "id": "857f651a4952714e56a3",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > Writing with Markdown > Fenced code blocks",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 82
+            },
+            "rerank_score": -8.4845552444458
+          },
+          {
+            "id": "7d0d80b11593e7a736d1",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Formatting options > plugins",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 98,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -9.04691219329834
+          },
+          {
+            "id": "8e7d81b56e9adcca0ccf",
+            "metadata": {
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 315,
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": -9.435293197631836
+          },
+          {
+            "id": "b169588c22e2412fa00e",
+            "metadata": {
+              "heading": "Configuration > Build directories > theme",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 164
+            },
+            "rerank_score": -9.817239761352539
+          },
+          {
+            "id": "3bc21e71d461291c64c9",
+            "metadata": {
+              "source": "docs/user-guide/writing-your-docs.md",
+              "tokens": 393,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -10.286364555358887
+          },
+          {
+            "id": "c5f4faebd5f6723b7ea0",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "tokens": 368,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": -10.755178451538086
+          },
+          {
+            "id": "10defa6f9e163cdadc0b",
+            "metadata": {
+              "heading": "Configuration > Formatting options > plugins > Search > **indexing**",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 84
+            },
+            "rerank_score": -10.885906219482422
+          },
+          {
+            "id": "feee419ef1139a6797e8",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 364,
+              "heading": "Writing your docs > Writing with Markdown > Meta-Data",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -10.894648551940918
+          },
+          {
+            "id": "e95b6984018b74ec8702",
+            "metadata": {
+              "tokens": 188,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout > Index pages"
+            },
+            "rerank_score": -10.917033195495605
+          },
+          {
+            "id": "e2001ec9d9924ff8a549",
+            "metadata": {
+              "heading": "Configuration > Documentation layout > not_in_nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 154,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md"
+            },
+            "rerank_score": -11.08985710144043
+          },
+          {
+            "id": "841b9289b86a9bcda808",
+            "metadata": {
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > Writing with Markdown",
+              "tokens": 309
+            },
+            "rerank_score": -11.102843284606934
+          },
+          {
+            "id": "d4063ab7645d0d737c56",
+            "metadata": {
+              "tokens": 100,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Formatting options > plugins > Search > **indexing** > Options"
+            },
+            "rerank_score": -11.13021183013916
+          },
+          {
+            "id": "aa556a958bddcb841614",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "heading": "Configuration > Documentation layout > nav",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 115
+            },
+            "rerank_score": -11.206605911254883
+          },
+          {
+            "id": "86ff759bdd618c64fedf",
+            "metadata": {
+              "heading": "Writing your docs > Writing with Markdown > Internal links > Linking to pages",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 121
+            },
+            "rerank_score": -11.265410423278809
+          },
+          {
+            "id": "87d2a0d0712587d33eda",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/README.md",
+              "heading": "User Guide",
+              "tokens": 207,
+              "source": "docs/user-guide/README.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -11.280746459960938
+          },
+          {
+            "id": "7b595ba64215fb55abc0",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Documentation layout > exclude_docs",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 110
+            },
+            "rerank_score": -11.29295539855957
+          },
+          {
+            "id": "c673ccefdb1c60a8cd03",
+            "metadata": {
+              "heading": "Writing your docs > Writing with Markdown > Meta-Data",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 100,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -11.313950538635254
+          },
+          {
+            "id": "0b637a29040a37aedecd",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "heading": "Configuration > Build directories > extra_javascript",
+              "tokens": 73,
+              "source": "docs/user-guide/configuration.md"
+            },
+            "rerank_score": -11.317239761352539
+          },
+          {
+            "id": "f8c1b0db8da3950bea22",
+            "metadata": {
+              "source": "docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > Writing with Markdown > Meta-Data > YAML Style Meta-Data",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "tokens": 258
+            },
+            "rerank_score": -11.324806213378906
+          },
+          {
+            "id": "1f6bf77bfae52e46025f",
+            "metadata": {
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 82,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > Writing with Markdown > Internal links",
+              "source": "docs/user-guide/writing-your-docs.md"
+            },
+            "rerank_score": -11.40188980102539
+          },
+          {
+            "id": "f3425cd1fa347fb16278",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "heading": "Configuration > Build directories > site_dir",
+              "source": "docs/user-guide/configuration.md",
+              "tokens": 126,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -11.419060707092285
+          },
+          {
+            "id": "19a47db9067bbb2d40bc",
+            "metadata": {
+              "tokens": 103,
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/localizing-your-theme.md",
+              "source": "docs/user-guide/localizing-your-theme.md",
+              "heading": "Localizing Your Theme > Contributing theme translations",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -11.439242362976074
+          }
+        ],
+        "final_chunks": [
+          {
+            "id": "a5e0eff39a976d3857d7",
+            "text": "writing-your-docs | Writing your docs > File layout\n\n```text\n/\n/about/\n/license/\n```\n\nYou can also include your Markdown files in nested directories if that better\nsuits your documentation layout.\n\n```text\ndocs/\n    index.md\n    user-guide/getting-started.md\n    user-guide/configuration-options.md\n    license.md\n```\n\nSource files inside nested directories will cause pages to be generated with\nnested URLs, like so:\n\n```text\n/\n/user-guide/getting-started/\n/user-guide/configuration-options/\n/license/\n```",
+            "metadata": {
+              "tokens": 134,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > File layout"
+            },
+            "rerank_score": -1.688685655593872
+          },
+          {
+            "id": "af9760ad8f36ec93a31d",
+            "text": "writing-your-docs | Writing your docs > File layout > Configure Pages and Navigation\n\nUnder the \"User\nGuide\" section two pages are listed: \"Writing your docs\" and \"Styling your\ndocs.\" Under the \"About\" section two more pages are listed: \"License\" and\n\"Release Notes.\"\n\nNote that a section cannot have a page assigned to it.\n\nSections are only\ncontainers for child pages and sub-sections.\n\nYou may nest sections as deeply as\nyou like.\n\nHowever, be careful that you don't make it too difficult for your\nusers to navigate through the site navigation by over-complicating the nesting.\n\nWhile sections may mirror your directory structure, they do not have to.\n\nAny pages not listed in your navigation configuration will still be rendered and\nincluded with the built site, however, they will not be linked from the global\nnavigation and will not be included in the `previous` and `next` links.\n\nSuch\npages will be \"hidden\" unless linked to directly.",
+            "metadata": {
+              "tokens": 207,
+              "source": "docs/user-guide/writing-your-docs.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation"
+            },
+            "rerank_score": -3.632375717163086
+          },
+          {
+            "id": "63736dfd31aace805a7b",
+            "text": "configuration | Configuration > Formatting options > markdown_extensions\n\nMkDocs uses the [Python Markdown][pymkd] library to translate Markdown files\ninto HTML.\n\nPython Markdown supports a variety of [extensions][pymdk-extensions]\nthat customize how pages are formatted.\n\nThis setting lets you enable a list of\nextensions beyond the ones that MkDocs uses by default (`meta`, `toc`, `tables`,\nand `fenced_code`).\n\nFor example, to enable the [SmartyPants typography extension][smarty], use:\n\n```yaml\nmarkdown_extensions:\n  - smarty\n```\n\nSome extensions provide configuration options of their own.\n\nIf you would like to\nset any configuration options, then you can nest a key/value mapping\n(`option_name: option value`) of any options that a given extension supports.\n\nSee the documentation for the extension you are using to determine what options\nthey support.",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "source": "docs/user-guide/configuration.md",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "heading": "Configuration > Formatting options > markdown_extensions",
+              "tokens": 207
+            },
+            "rerank_score": -6.2488813400268555
+          },
+          {
+            "id": "857f651a4952714e56a3",
+            "text": "writing-your-docs | Writing your docs > Writing with Markdown > Fenced code blocks\n\nNote that fenced code blocks can not be indented.\n\nTherefore, they cannot be\nnested inside list items, blockquotes, etc.\n\n[fenced code blocks]: https://python-markdown.github.io/extensions/fenced_code_blocks/",
+            "metadata": {
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "source": "docs/user-guide/writing-your-docs.md",
+              "heading": "Writing your docs > Writing with Markdown > Fenced code blocks",
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+              "tokens": 82
+            },
+            "rerank_score": -8.4845552444458
+          },
+          {
+            "id": "7d0d80b11593e7a736d1",
+            "text": "configuration | Configuration > Formatting options > plugins\n\nTo define options for a given plugin, use a nested set of key/value pairs:\n\n```yaml\nplugins:\n  - search\n  - your_other_plugin:\n      option1: value\n      option2: other value\n```\n\nTo completely disable all plugins, including any defaults, set the `plugins`\nsetting to an empty list:\n\n```yaml\nplugins: []\n```",
+            "metadata": {
+              "source": "docs/user-guide/configuration.md",
+              "heading": "Configuration > Formatting options > plugins",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "tokens": 98,
+              "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8"
+            },
+            "rerank_score": -9.04691219329834
+          }
+        ],
+        "warnings": [],
+        "seconds": 2.644
+      }
+    ],
+    "images": [],
+    "seconds": 65.064,
+    "tool_errors": [],
+    "expected_tools": [
+      "search_mkdocs_docs"
+    ],
+    "called_tools": [
+      "search_mkdocs_docs"
+    ],
+    "tool_selection_correct": true,
+    "repeat": 1
+  }
+]

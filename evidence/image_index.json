@@ -1,0 +1,11 @@
+{
+  "model": "clip-ViT-B-32",
+  "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+  "indexed": 10,
+  "dimensions": 512,
+  "skipped": [],
+  "unsupported_files": [
+    "docs/img/plugin-events.py",
+    "docs/img/plugin-events.svg"
+  ]
+}

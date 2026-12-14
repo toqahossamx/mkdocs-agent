@@ -1,0 +1,10 @@
+{
+  "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+  "mode": "hybrid",
+  "chunks": 162,
+  "embedding_model": "nomic-embed-text",
+  "dimensions": 768,
+  "max_tokens": 967,
+  "over_400_tokens": 2,
+  "collection": "mkdocs_text"
+}
